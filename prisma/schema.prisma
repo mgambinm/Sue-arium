@@ -1,0 +1,29 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  dreams    Dream[]
+  createdAt DateTime @default(now())
+}
+
+model Dream {
+  id          Int      @id @default(autoincrement())
+  title       String
+  content     String?
+  audioUrl    String?
+  mood        String?
+  score       Int      @default(5)
+  category    String   @default("NORMAL") // SQLite no usa 'enum', así que usamos String
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
