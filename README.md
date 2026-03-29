@@ -1,78 +1,97 @@
-🌙 SUEÑARIUM
+🌙 Sueñarium
 
-Sueñarium es una aplicación FullStack diseñada para capturar el rastro de tus experiencias oníricas.
-Es un espacio personal, seguro y estético donde puedes registrar, puntuar y categorizar tus sueños antes de que el alba los borre.
+Donde tus sueños descansan cuando el sol despierta.
 
-"Donde tus sueños descansan cuando el sol despierta."
+Sueñarium es una aplicación FullStack creada para registrar y explorar experiencias oníricas.
+Permite guardar sueños, clasificarlos, calificarlos y consultarlos en una interfaz inmersiva diseñada para no romper la atmósfera nocturna de la aplicación.
 
-✨ Características Principales
-📝 Registro Detallado
+La aplicación prioriza privacidad, estética y simplicidad, ofreciendo un espacio personal donde tus sueños pueden quedar registrados antes de que se desvanezcan.
 
-Guarda el título y la descripción completa de tus sueños con soporte para múltiples párrafos.
+✨ Características
+📝 Registro de sueños
 
-🧠 Categorización Inteligente
+Guarda cada sueño con:
 
-Clasifica tus sueños como:
+Título
+Descripción detallada
+Soporte para múltiples párrafos
+🧠 Clasificación de sueños
 
-🌙 Normales
-⚡ Pesadillas
-✨ Sueños Lúcidos
+Cada sueño puede clasificarse como:
 
-Con etiquetas visuales claras.
+🌙 Sueño normal
+⚡ Pesadilla
+✨ Sueño lúcido
 
-⭐ Sistema de Rating
+Esto permite organizar y filtrar fácilmente las experiencias.
 
-Califica la intensidad o claridad del sueño del 1 al 5.
+⭐ Sistema de valoración
 
-🔐 Seguridad y Privacidad
+Cada registro puede valorarse del 1 al 5, permitiendo indicar:
 
-Sistema completo de Login / Registro con protección de rutas mediante JWT (JSON Web Tokens).
+intensidad
+claridad
+impacto emocional
+🔐 Autenticación segura
 
-🎨 Interfaz Inmersiva
+Sistema completo de:
 
-Diseño Dark Mode moderno utilizando Glassmorphism y animaciones suaves.
+Registro
+Login
+Protección de rutas
 
-📖 Lectura Enfoque
+Implementado mediante JSON Web Tokens (JWT).
 
-Modal interactivo para leer tus sueños en pantalla completa sin distracciones.
+🎨 Interfaz inmersiva
+
+Sueñarium utiliza un diseño moderno con:
+
+Dark Mode
+Glassmorphism
+Animaciones suaves
+Modal de lectura sin distracciones
+
+El objetivo es crear una experiencia visual relajante y coherente con la temática del proyecto.
 
 🛠️ Stack Tecnológico
-
-Este proyecto ha sido desarrollado por Miguel Gambín Martínez integrando las siguientes tecnologías.
-
-🎨 Frontend (Cliente)
-React.js – Biblioteca para construir la interfaz de usuario
-Tailwind CSS – Framework de estilos moderno y responsivo
-Axios – Cliente HTTP para comunicarse con la API
-Lucide React – Iconos vectoriales modernos
-🧠 Backend (Servidor)
+🎨 Frontend
+React.js – Biblioteca para construir la interfaz
+Tailwind CSS – Estilos modernos y responsive
+Axios – Comunicación con la API
+Lucide React – Iconografía minimalista
+🧠 Backend
 Node.js – Entorno de ejecución
-Express.js – Framework para construir la API REST
-JSON Web Tokens (JWT) – Autenticación segura
+Express.js – Framework para la API REST
+JWT (JSON Web Tokens) – Autenticación
 Prisma ORM – Gestión de base de datos
-SQLite – Base de datos ligera (migrable fácilmente a PostgreSQL)
-🚀 Instalación y Uso Local
-1️⃣ Requisitos Previos
-
-Debes tener instalado:
-
-Node.js (v16 o superior)
-https://nodejs.org/
-Un editor de código (recomendado VS Code)
-2️⃣ Clonar el proyecto
+SQLite – Base de datos ligera (migrable a PostgreSQL)
+📂 Estructura del Proyecto
+suenarium
+│
+├── cliente
+│   ├── src
+│   │   ├── components
+│   │   ├── pages
+│   │   ├── services
+│   │   └── App.js
+│
+├── servidor
+│   ├── routes
+│   ├── controllers
+│   ├── middleware
+│   ├── prisma
+│   └── server.js
+│
+└── README.md
+🚀 Instalación
+1️⃣ Clonar el repositorio
 git clone https://github.com/tuusuario/suenarium.git
 cd suenarium
-3️⃣ Configurar el Backend
-
-Entrar en la carpeta del servidor:
-
+2️⃣ Configurar el backend
 cd servidor
-
-Instalar dependencias:
-
 npm install
 
-Configurar la base de datos con Prisma:
+Inicializar la base de datos con Prisma:
 
 npx prisma migrate dev --name init
 
@@ -80,69 +99,39 @@ Iniciar el servidor:
 
 npm start
 
-El servidor se ejecutará en:
+El backend se ejecutará en:
 
 http://localhost:3000
-4️⃣ Configurar el Frontend
+3️⃣ Configurar el frontend
 
-Abrir una nueva terminal y entrar en la carpeta del cliente:
+Abrir una nueva terminal:
 
 cd cliente
-
-Instalar dependencias:
-
 npm install
-
-Iniciar la aplicación:
-
 npm start
 
-La web se abrirá automáticamente en:
+La aplicación se abrirá automáticamente en:
 
 http://localhost:3000
-📂 Estructura del Proyecto
-Sueñarium
-│
-├── servidor/
-│   ├── routes/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── prisma/
-│   └── server.js
-│
-├── cliente/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── App.js
-│
-└── README.md
-Descripción
+🔒 Seguridad
 
-/servidor
+La aplicación utiliza JWT para la autenticación, permitiendo:
 
-Contiene:
+protección de rutas
+gestión segura de sesiones
+almacenamiento de tokens en cliente
+🌌 Futuras mejoras
 
-API REST
-autenticación
-lógica de negocio
-configuración de Prisma
+Algunas ideas para próximas versiones:
 
-/cliente
-
-Contiene:
-
-componentes de React
-estilos con Tailwind
-lógica de interfaz
-
-/prisma
-
-Define el esquema de base de datos y migraciones.
-
+📅 calendario de sueños
+🔎 buscador y filtros avanzados
+📊 estadísticas de sueños
+🌙 análisis de patrones oníricos
+☁️ deploy en la nube
+📱 versión responsive optimizada
 👨‍💻 Autor
 
-Desarrollado con dedicación por Miguel Gambín Martínez.
+Desarrollado por Miguel Gambín Martínez
 
-Este proyecto representa un hito en mi aprendizaje como desarrollador FullStack
+Este proyecto representa un paso importante en mi aprendizaje como desarrollador FullStack
