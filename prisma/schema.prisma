@@ -8,22 +8,93 @@ generator client {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
   password  String
-  dreams    Dream[]
-  createdAt DateTime @default(now())
+
+  entries   Entry[]
+  comments  Comment[]
+  ratings   Rating[]
+
+  createdAt DateTime  @default(now())
 }
 
-model Dream {
-  id          Int      @id @default(autoincrement())
-  title       String
-  content     String?
-  audioUrl    String?
-  mood        String?
-  score       Int      @default(5)
-  category    String   @default("NORMAL") // SQLite no usa 'enum', así que usamos String
-  userId      Int
-  user        User     @relation(fields: [userId], references: [id])
-  createdAt   DateTime @default(now())
+model Entry {
+  id         Int       @id @default(autoincrement())
+  title      String
+  content    String    @default("")
+
+  // DREAM, IDEA, CHAPTER, CHARACTER, WORLDBUILDING, SCRIPT
+  type       String    @default("DREAM")
+
+  // BOOK, MOVIE, VIDEOGAME, SERIES, PERSONAL, OTHER
+  category   String    @default("PERSONAL")
+
+  // PRIVATE, PUBLIC
+  visibility String    @default("PRIVATE")
+
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  comments   Comment[]
+  ratings    Rating[]
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([type])
+  @@index([category])
+  @@index([visibility])
+  @@index([createdAt])
+}
+
+model Comment {
+  id        Int       @id @default(autoincrement())
+  content   String
+
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  entryId   Int
+  entry     Entry     @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  // Si parentId es null, es un comentario principal.
+  // Si parentId tiene valor, es una respuesta a otro comentario.
+  parentId  Int?
+  parent    Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("CommentReplies")
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([entryId])
+  @@index([userId])
+  @@index([parentId])
+  @@index([createdAt])
+}
+
+model Rating {
+  id        Int      @id @default(autoincrement())
+
+  // Valoración de 1 a 5.
+  // La validación exacta la haremos en el backend.
+  value     Int
+
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  entryId   Int
+  entry     Entry    @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Un usuario solo puede valorar una vez cada entrada.
+  // Si vuelve a votar, actualizaremos su valoración.
+  @@unique([userId, entryId])
+
+  @@index([entryId])
+  @@index([userId])
+  @@index([createdAt])
 }
