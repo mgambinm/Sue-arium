@@ -35,7 +35,22 @@ const ALLOWED_VISIBILITY = [
   'PUBLIC'
 ];
 
-app.use(cors());
+const allowedOrigins = [
+  'http://localhost:3000',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('Origin not allowed by CORS'));
+    }
+  })
+);
 app.use(express.json());
 
 // -------------------------
